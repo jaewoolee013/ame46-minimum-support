@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[a4paper,left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,microtype,enumitem,fancyhdr,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152B3C}
+\definecolor{sea}{HTML}{09645F}
+\definecolor{muted}{HTML}{445A69}
+\newcommand{\manuscriptauthor}{Jaewoo Lee}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={The minimum support of an AME(4,6) state},pdfauthor={\manuscriptauthor},
+ pdfsubject={A computer-assisted lower bound for complex perfect tensors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Minimum support of an AME$(4,6)$ state}
+\fancyhead[R]{\sffamily\small\color{sea}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}RESEARCH DRAFT\enspace / \enspace REVISION 4\enspace / \enspace 23 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\Large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titleformat{\subsection}{\normalfont\large\sffamily\bfseries\color{ink}}{\color{sea}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus .3ex minus .2ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .25ex minus .25ex}{.55ex}
+\newtheoremstyle{paper}{7pt}{6pt}{\itshape}{}{\bfseries\color{sea}}{.}{.42em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{computation}{Computation}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pr}[1]{\paragraph*{\color{ink}#1.}}
+\newcommand{\cc}[1]{\texttt{\small #1}}
+\newcommand{\capline}[2]{\par\smallskip{\small\noindent\textsf{\bfseries\color{sea}#1}\enspace #2\par}\smallskip}
+\newcommand{\paperpage}[1]{\clearpage\section{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ame}{\mathrm{AME}(4,6)}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\splitcut}{AB\mid CD,\quad AC\mid BD,\quad AD\mid BC}
+\setlist{leftmargin=1.85em,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.5pt plus .3pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\makeatletter\let\fileinput\@@input\makeatother
+\linespread{1.09}
+\begin{document}
+\input{opening}
+\input{structure}
+\input{grid}
+\input{blocks}
+\input{more}
+\input{audit}
+\input{formal}
+\input{controls}
+\input{references}
+\end{document}

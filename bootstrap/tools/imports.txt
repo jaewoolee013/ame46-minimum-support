@@ -1,0 +1,9 @@
+Mathlib.Algebra.BigOperators.Field
+Mathlib.Combinatorics.Hall.Finite
+Mathlib.Data.Complex.Basic
+Mathlib.Data.Fintype.BigOperators
+Mathlib.Data.Real.Sqrt
+Mathlib.Tactic.FinCases
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.NormNum
+Mathlib.Tactic.Ring

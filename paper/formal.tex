@@ -1,0 +1,60 @@
+\paperpage{Formal proof of the minimum}\label{formal}
+\subsection{Statement and conventions}
+In Lean~4.19.0 the declaration in \cc{Minimum60.lean} is
+\begin{center}
+\cc{theorem D.minimum60 : IsLeast D.attainable 60}.
+\end{center}
+Membership in \cc{D.attainable} quantifies over a complex AME state and
+four local orthonormal bases. The two parts of \cc{IsLeast} give
+attainment and the universal bound. The reduction absorbs the local
+bases into the coefficients. For a second formulation, take a complex
+array indexed by two pairs and form the three flattenings $M$ of $\psi$.
+Require $36MM^*=36M^*M=I_{36}$ for each. The trace fixes normalization,
+and transposing the column Gram matrix leaves the identity unchanged.
+The companion proves equality of the two sets of possible support sizes
+and derives \cc{Audit42.exact60} in the array formulation.
+
+\subsection{From a minimum counterexample to finite certificates}
+Suppose the minimum were at most 59. Using the variables of
+Section~\ref{small}, the verified reduction \cc{D.R23.listed} leaves
+the following possibilities for a global minimizer.
+\[
+\begin{array}{c|l}
+s & (q,e)\\ \hline
+56 &(16,4),\ (20,0)\\
+57 &(15,6),\ (16,5)\\
+58 &(15,7),\ (16,6),\ (18,4),\ (22,0)\\
+59 &(15,8),\ (16,7),\ (17,6),\ (18,5)
+\end{array}
+\]
+For $15\le q\le18$ the residual support has size at most $q+23$.
+After relabelling, the checker groups the remaining instances by the
+six sorted deficits of a chosen coordinate. They sum to $q$ and none
+equals one. For $q=20,22$ every residual pair occurs twice. Assigning
+weight $1/2$ to each residual point preserves all pair sums. This
+auxiliary assignment allows grouping by the smallest deficit alone,
+which is $0$, $2$ or $3$. It imposes no equality of the original moduli.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$q$ & 15&16&17&18&20&22&Total\\
+\midrule
+Roots & 19&23&23&28&3&3&99\\
+Nodes & 25,162&41,265&58,180&144,006&10,388&12,694&291,695\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each node asserts that specified partial requirements are impossible.
+The theorem \cc{D.L41.check} proves this conclusion from the exclusion of
+the referenced children and a Boolean check of the local inference.
+The certificate reader builds proof terms. Lean checks the terms,
+including the required Boolean equalities. Applying the root results
+to the list above rules out the minimum counterexample.
+The separate upper-bound proof uses the coefficients of Table~1.
+
+\noindent\textbf{Verification scope.}
+The recorded clean build compiled 1,969 project modules, including
+839 generated certificate modules. The axiom report for
+\cc{D.minimum60} lists \cc{propext}, \cc{Classical.choice} and
+\cc{Quot.sound}. The external C++ replay is an additional diagnostic.

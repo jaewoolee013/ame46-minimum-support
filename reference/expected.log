@@ -1,0 +1,12 @@
+D.minimum60 : IsLeast D.attainable 60
+D.Plain41.minimum60_plain : IsLeast {n | ∃ ψ, D.Plain41.IsAME ψ ∧ D.Plain41.nonzeros ψ = n} 60
+Audit42.exact60 : IsLeast Audit42.sizes 60
+'D.attains60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D.R23.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D.L41.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D.minimum60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D.Plain41.minimum60_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D.eight41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit42.exact60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit42.no59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit42.lowerAll' depends on axioms: [propext, Classical.choice, Quot.sound]

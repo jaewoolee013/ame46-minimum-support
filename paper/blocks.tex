@@ -1,0 +1,160 @@
+\paperpage{Starting from the residual blocks}\label{start}
+It remains to consider $19\le q\le23$, so $e\le4$.
+In each cut the component excesses $h$ of Lemma~\ref{excess} sum to $e$.
+If $e=0$, then $q$ is even. Excess one is impossible.
+For $e=2,3$ each cut contains exactly one exceptional $3\times3$
+block and otherwise full $2\times2$ blocks, so $q$ is odd. Excess
+four would require either one block of order four or two of order
+three, so $q$ would be even, whereas $q+4\le23$ forces $q=19$.
+The remaining possibilities are
+\begin{equation}\label{cases}
+     (q,e)\in\{(20,0),(22,0),(19,2),(21,2),(19,3)\}.
+\end{equation}
+
+A \emph{seed} is a set of residual words that must be included in the
+search branch starting with it. We need only show that every putative
+minimum has a relabelling containing one of the seeds, with the specified
+blocks and slice constraints. False positives may remain.
+
+\subsection{Ordinary seeds}
+Suppose $e=0$. Choose a symbol of minimum positive deficit $d$ among
+\emph{all four} coordinates. At least one coordinate has five or more
+active symbols, since otherwise $q\le4^2$. Hence $5d\le q$, giving
+$2\le d\le4$. Take our symbol to be $A=0$. Its residual slice has
+$2d$ words. The $BC$ projection is a simple $2$-regular bipartite
+graph on $d+d$ vertices by Lemma~\ref{triple}. Each $D$ symbol
+joins two nonincident edges, again by that lemma.
+
+Up to relabelling, take the full square for $d=2$, the off-diagonal
+cells for $d=3$, and for $d=4$ either two diagonal squares of side two
+or the cells $c-b\in\{0,1\}\pmod4$. Pair the edges and label $D$ by
+first appearance in lexicographic cell order. To count the pairings,
+make a graph on the edges with adjacency for shared endpoints. This is
+again a union of cycles of the same lengths. If $m_j$ counts matchings
+of size $j$ in this forbidden graph, inclusion--exclusion gives
+\[
+          \sum_{j=0}^d(-1)^j m_j(2d-2j-1)!!,\qquad (-1)!!=1 .
+\]
+For a cycle of length $n$, marking one chosen edge and counting positive
+gaps gives $m_j=(n/j)\binom{n-j-1}{j-1}$ for $j>0$. Convolve the
+sequences for disjoint cycles.
+\begin{center}
+\begin{tabular}{cllr}
+\toprule
+$d$ & $BC$ graph & $m_0,\ldots,m_d$ & Seeds\\
+\midrule
+2 & $C_4$ & $1,4,2$ & 1\\
+3 & $C_6$ & $1,6,9,2$ & 4\\
+4 & $C_4\sqcup C_4$ & $1,8,20,16,4$ & 33\\
+4 & $C_8$ & $1,8,20,16,2$ & 31\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 3.}{The 69 ordinary seeds. The entire $A=0$ residual slice is fixed.}
+
+\paperpage{The exceptional blocks}\label{exception}
+Now $e=2$ or $3$. Start with the union of the three exceptional
+blocks. Each contains $6+e$ words. For each type $IJ$, denote the $e$
+degree-three pairs by $H_{IJ}$. For $e=2$ the remaining pair of
+that block on this side is denoted by $L_{IJ}$. Opposite sides
+form a Cartesian product with only the $L$--$L$ cell omitted when
+$e=2$. The three blocks must agree on overlaps. In particular, if
+any word uses a pair of a block, it must be one of the occupied cells
+of that block.
+
+\subsection{Why the high-degree pairs are matchings}
+Call a symbol \emph{internal} if it occurs in an $H$ set.
+For a symbol $x$ with $n_x$ occurrences in $R$, its multiplicity in
+the $H$ sets against any one other coordinate is
+\[
+                   m(x)=n_x-2\delta(x).
+\]
+Indeed every residual neighbour contributes two words plus one if
+the pair has degree three. The multiplicities are independent of the
+other coordinate and sum to $e$ in each coordinate.
+
+For $e=2$, suppose $m(a)=2$ in $A$. Each other coordinate must have
+two distinct internal symbols. The four words of
+$H_{AB}\times H_{CD}$ all use $H_{AC}$, but their four distinct $BD$
+pairs cannot lie in the three available columns of that block.
+
+For $e=3$ and $(a,c)\in H_{AC}$, the same product gives
+$m(a)m(c)$ distinct $BD$ pairs in $H_{BD}$. Thus $m(a)m(c)\le3$.
+If $m(a)\ge2$, each of its at least two $H_{AC}$ neighbours has
+multiplicity one. The total three prevents \emph{any} $C$ symbol
+from having multiplicity two or more. Choose $(a,d)\in H_{AD}$,
+then $(c,d)\in H_{CD}$. For every $(a,b)\in H_{AB}$ the word
+$(a,b,c,d)$ forces $(b,c)\in H_{BC}$. This gives $m(c)\ge m(a)$,
+a contradiction. In both cases each $H$ is a bijection between
+$e$ internal symbols on each side.
+
+\subsection{The opposite bijections}
+Label the internal symbols from zero so that $H_{AB},H_{CD}$ are
+identities. Every $(x,x,y,y)$ with $x,y$ internal occurs.
+If $(x,y)\in H_{AC}$, then $(x,y)$ belongs to the opposite block side.
+For $e=3$ it belongs to $H_{BD}$. For $e=2$ two unequal bijections
+would be disjoint, forcing two distinct pairs to be the single $L_{BD}$.
+Applying this also to $AD$ gives
+\[
+             H_{AC}=H_{BD}=\pi,\qquad H_{AD}=H_{BC}=\sigma ,
+\]
+where bijections act from the first displayed coordinate to the second.
+
+For $e=3$ take $(a,b,\pi(a),\pi(b))$ with $b=\pi^{-1}\sigma(a)$.
+Its $AD$ pair lies in $H_{AD}$, so $\pi(a)=\sigma(b)$.
+Hence $(\pi^{-1}\sigma)^2=1$. There are six choices of $\pi$ and four
+involutions including the identity for $\pi^{-1}\sigma$. These 24 choices
+cover the case $e=3$.
+
+\paperpage{The missing corner when the excess is two}\label{fringe}
+Fix the two binary permutations $\pi,\sigma$ of Section~\ref{exception}.
+Call a symbol outside the two internal symbols of its coordinate
+\emph{external}. No $L$ can have both endpoints internal. For example,
+if $L_{AC}=(x,y)$ is internal at both ends, the word $(x,x,y,y)$
+puts $(x,y)$ in $H_{BD}$, hence in $H_{AC}$, a contradiction.
+One can move any type to $AC$ and renormalize before applying this
+argument.
+
+\subsection{Counting the external symbols}
+If all six $L$ pairs have both endpoints external, their three
+positions at each coordinate have five possible equality patterns,
+$000,001,010,011,012$. This gives $5^4$ choices. Even the pattern
+with three distinct external symbols uses only five symbols in total
+at that coordinate.
+
+Otherwise move one mixed pair to $L_{AB}=(y,x)$ with $y$ external.
+Temporarily label all three $H$ maps out of $A$ as identities.
+The other three maps are then the same binary shift $z\mapsto z\oplus\tau$.
+Indeed, if $\pi,\sigma$ shift by $\alpha,\beta$ respectively, change the labels
+of $C,D$ by $\alpha,\beta$ to obtain $\tau=\alpha\oplus\beta$.
+
+The words $(y,x,c,c\oplus\tau)$ occur for both $c$. Taking $c=x$
+puts $BD$ in $H_{BD}$ and forces $L_{AC}=(y,x)$. Taking
+$c=x\oplus\tau$ puts $BC$ in $H_{BC}$ and forces $L_{AD}=(y,x)$.
+Thus the three mixed pairs share the same external symbol at one
+coordinate. A second centre would impose opposite internal and
+external roles on the pair joining the two centres. The three other
+pairs therefore have only external endpoints.
+
+In the original labels, choose the centre, one of its two internal
+symbols, and use that symbol's three $H$ partners opposite the common
+external symbol. At each other coordinate the two remaining external
+positions may agree or differ. Thus all choices are covered by
+\[
+           2^2\bigl(5^4+4\cdot2\cdot2^3\bigr)=2,756
+\]
+seeds. These counts make no assertion about realizability.
+
+\subsection{Connecting the formulas to the search}
+The program \cc{family.py} implements the preceding formulas.
+In the first cut it orders the identities by label. It names external
+symbols from two in order of appearance in the cuts. The primary
+generator \cc{seeds.py} instead lists the three entries on each side
+of each cut. It names symbols on the first cut by first occurrence.
+On later cuts the high positions permute the first high multiset at
+each coordinate, and an $L$ endpoint uses an old or the next new symbol.
+Pairs on each side must be distinct. The high pairs on later sides can
+be sorted since their order has no effect. The generator checks overlap
+in both directions and the word bound from~\eqref{cases}. Sorting the
+words within each seed gives identical multisets of seeds in the two
+procedures for each of $e=0,2,3$.

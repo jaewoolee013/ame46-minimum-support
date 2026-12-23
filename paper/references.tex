@@ -1,0 +1,38 @@
+\clearpage
+\markboth{References}{}
+\begingroup
+\renewcommand{\refname}{References}
+\normalsize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}\setlength{\parskip}{0pt}
+\bibitem{gold} S.~A. Rather, A.~Burchardt, W.~Bruzda, G.~Rajchel-Mieldzio\'c, A.~Lakshminarayan and K.~\.Zyczkowski. Thirty-six entangled officers of Euler: Quantum solution to a classically impossible problem. \emph{Phys.\ Rev.\ Lett.} \textbf{128}, 080507 (2022). \arx{2104.05122}.
+\bibitem{pandya} P.~Pandya. Euler's thirty-six officers need not all be entangled: real AME$(4,6)$, families and classification. \arx{2610.16673v2} (16 November 2026), Table~I and Sec.~VI.
+\bibitem{bruzda} W.~Bruzda. Geomagic square representation of a real AME$(4,6)$ state. \arx{2610.16882v1} (2026).
+\bibitem{hz} M.~Hontarenko and K.~\.Zyczkowski. Fractional and quantum Latin squares: real solutions of quantum 36 officers problem. \arx{2610.17170v1} (2026).
+\bibitem{repo} S.~A. Rather. \href{https://github.com/suhailahmadrather/Real-AME-4-6-state}{Real-AME-4-6-state}. Code and data repository (accessed 23 December 2026).
+\bibitem{multi} D.~Goyeneche, D.~Alsina, J.~I. Latorre, A.~Riera and K.~\.Zyczkowski. Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices. \emph{Phys.\ Rev.\ A} \textbf{92}, 032316 (2015). \arx{1506.08857}.
+\bibitem{shadow} F.~Huber, C.~Eltschka, J.~Siewert and O.~G\"uhne. Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity. \arx{1708.06298}.
+\bibitem{tarry} G.~Tarry. Le probl\`eme des 36 officiers.
+\emph{C. R. Assoc. Fran\c{c}. Avanc. Sci.} \textbf{29}, part 1 (1900), 122--123,
+and part 2 (1901), 170--203.
+\bibitem{betten} D.~Betten. The geometric reason for the non-existence of a MOL(6).
+\emph{Beitr.\ Algebra Geom.} \textbf{63}, 661--681 (2022).
+\href{https://doi.org/10.1007/s13366-021-00618-8}{doi:10.1007/s13366-021-00618-8}.
+\end{thebibliography}
+\endgroup
+
+\subsection*{Companion files}
+The distribution contains the manuscript sources in \cc{paper/} and the
+Lean entry points in \cc{lean/}. Its data archive
+\cc{AME46-data-v0.1.0.zip} contains the finite proof programs, supplementary controls, the
+earlier Lean modules and 99 certificate files. The source and data
+digests are in \cc{reference/}. From the distribution root with that
+archive present, run
+\begin{quote}\ttfamily\small
+python3 -I tools/prepare.py\\
+bash tools/check.sh
+\end{quote}
+For a clean Lean build, follow the toolchain instructions in the
+companion README, then run \cc{bash tools/build.sh}. This generates
+proof terms from the certificate files and checks the final theorem's
+axiom report. The quick checks alone do not run Lean.

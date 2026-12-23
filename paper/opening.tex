@@ -1,0 +1,117 @@
+\thispagestyle{first}
+\noindent{\small\sffamily\bfseries\color{sea}QUANTUM INFORMATION\quad / \quad COMPUTER-ASSISTED PROOF}
+\par\vspace{9pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}The minimum support of an AME$(4,6)$ state\par}
+\ifx\manuscriptauthor\empty\else
+\par\smallskip\noindent{\large\manuscriptauthor}\hfill{\small\sffamily\color{muted}23 December 2026}\par
+\fi
+\smallskip
+\noindent{\color{sea}\rule{\linewidth}{.9pt}}
+\par\medskip
+\noindent\textbf{Abstract.}
+The least number of nonzero coefficients of an absolutely maximally
+entangled state of four six-level systems is 60. The known real examples
+attain this bound. We prove the lower bound for arbitrary complex
+amplitudes. In a smaller example the entries of modulus $1/6$ would form a partial
+orthogonal array. We either enumerate this array first or exploit the
+small excess degree of the remaining unitary blocks. A replacement
+argument controls disconnected components that a local search can miss.
+We give a computer-assisted proof and a Lean~4 proof of the theorem.
+The latter excludes the remaining parameter cases by checking finite
+certificates inside Lean.
+
+\section{The problem and the result}
+Let $\A=\{0,1,\ldots,5\}$. A unit vector $\psi\in(\C^6)^{\otimes4}$ is
+\emph{absolutely maximally entangled} if its reduction to any two parties is
+$I_{36}/36$. Write $s(\psi,\mathcal B)$ for the number of nonzero coefficients in
+$\mathcal B=B_A\otimes B_B\otimes B_C\otimes B_D$, where each $B_i$ is an
+orthonormal basis of $\C^6$.
+
+\begin{theorem}[Minimum support]\label{thm}
+For complex amplitudes,
+\[
+             \min_{\psi\,\in\,\ame}\ \min_{\mathcal B}\ s(\psi,\mathcal B)=60.
+\]
+Equivalently, a $2$-unitary matrix of order $36$ has at least $60$
+nonzero entries, and equality is attained over the reals.
+\end{theorem}
+
+The lower bound holds in every local-unitary orbit. Attainment in a
+specified orbit is a separate question. The theorem concerns neither
+tensor rank nor product bases more general than those above.
+
+Rather et al.~\cite{gold} established existence. Pandya~\cite{pandya},
+Bruzda~\cite{bruzda} and Rather~\cite{repo} give real 60-term examples.
+Hontarenko and \.Zyczkowski~\cite{hz} compare two states on the same
+60-term support. Pandya~\cite[Sec.~VI]{pandya} leaves the interval
+$[38,60]$ open. Our contribution is the lower bound. The term
+\emph{minimal support} can also mean attainment of the counting bound
+$6^2=36$~\cite{multi}. At 36 entries all six pair projections would be
+bijective, giving two orthogonal Latin squares of order six. Our grid
+search includes this case without invoking Tarry's theorem~\cite{tarry,betten}.
+
+\subsection*{Methodology and contributions}
+\begingroup\small\noindent
+I selected the problem, directed the investigation and ran checks on an
+earlier version. OpenAI GPT systems developed the computational argument,
+wrote the main programs, began the Lean formalization and drafted this paper.
+Anthropic Claude systems contributed alternative implementations, reviewed
+parts of the argument and completed the Lean proof. A separate GPT session
+rebuilt the Lean project and checked the statement against a second matrix
+formulation. The computational and formal proofs share reductions.
+Section~\ref{formal} describes what Lean verifies.\par\endgroup
+
+\paperpage{A witness and the reduction}\label{reduction}
+\subsection{Three unitary matrices from one tensor}
+Local basis changes preserve maximal mixing. We may therefore fix the
+standard basis and vary the state. Write $U=6\psi$ and regard its indices
+as a word $w=(a,b,c,d)\in\A^4$. We use the cuts
+\[
+                    \splitcut .
+\]
+At a cut $IJ\mid KL$ put the $I,J$ symbols in the row index and the
+$K,L$ symbols in the column index. The row Gram matrix of the flattening
+is $36\rho_{IJ}$. Thus the three matrices are unitary exactly when $\psi$
+is AME, since a square unitary also has orthonormal columns. Conversely,
+any such $U$ has squared norm $36$ and gives the state $U/6$.
+This is the $2$-unitary formulation of~\cite{multi,pandya}.
+
+\subsection{The upper bound}
+Here is the representative used in our checks. It is equivalent to
+Pandya's Table I under local unitaries and a permutation of parties.
+We include it to fix a test input for the lower-bound search.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{c@{\quad}*{6}{>{\ttfamily}c}}
+\toprule
+$a\backslash b$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+\fileinput witness.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 1.}{Entries of $M=\sqrt{72}\,\psi$. In cell $(a,b)$, the tokens
+\texttt{+cd}, \texttt{-cd} and \texttt{*cd} assign $1,-1,\sqrt2$ to
+$M_{abcd}$, respectively. Omitted entries vanish. For instance
+\texttt{+01-12} means $\ket{01}-\ket{12}$ on $CD$.}
+
+\noindent
+For each of the three cuts, group rows by their sets of nonzero columns.
+Reading Table~1 gives twelve singleton groups on one column each and
+twelve groups of two rows on two columns each. Distinct groups use
+disjoint columns. Every singleton equals $\sqrt2$. In each two-row
+block the four entries are signs with product $-1$, so the two products
+in their inner product cancel. Thus $MM^*=2I_{36}$ in every cut.
+There are $12+4\cdot12=60$ entries, proving the upper bound.
+The companion checks this grouping and the three Gram matrices separately.
+
+\subsection{A global minimum}
+For the rest of the proof assume some support has size at most $59$.
+Choose a state of \emph{globally} minimum support $s$ and fix its coordinates.
+Such a minimum exists because support sizes are integers. This choice
+allows two operations. A local rotation can shorten the support within
+one orbit. We can also replace an isolated part by an entirely different
+tensor if the replacement preserves all three unitarities. Either strict
+decrease contradicts the choice of $s$.

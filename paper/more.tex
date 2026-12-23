@@ -1,0 +1,127 @@
+\paperpage{Closing ordinary rectangles}\label{complete}
+For $e=0,2,3$ respectively let $Q_e=22,21,19$, the largest eligible
+$q$. Maintain a word set $S$ containing a seed and a mark on every
+pair whose entire block has been fixed. The test below is concerned
+only with the blocks reached from the seed.
+
+\subsection{Initialization and extension}
+Check that no pair occurs more than three times and that exactly $e$
+pairs per type have degree three. Mark these and all their neighbours
+across the corresponding cut. This recovers both sides of each exceptional
+block, including the degree-two fringes. Each marked pair must already
+have at least two words. In an actual completion no further word can
+use a marked pair. All other used pairs are ordinary.
+
+Choose an occurrence of a word in an unfinished block in any cut.
+With row $u$ and column $v$, the block requires
+\[
+                 (u,v),\ (u',v),\ (u,v'),\ (u',v').
+\]
+If $v$ occurs twice, $u'$ is forced. Otherwise try all 36 row labels
+except $u$ and marked rows. Use the symmetric choice for $v'$.
+Try the Cartesian product, adding only missing words. Mark the four
+pairs and recurse. A choice with the fewest candidate combinations
+may be tried first. Reject any new incidence at a marked pair, any
+ordinary degree above two, more than $Q_e$ pairs of a type, or more
+than $2Q_e+e$ words.
+
+\subsection{Why the reductions preserve a completion}
+\begin{itemize}
+\item At entry to each recursive call, the labels seen in each
+coordinate form an initial segment starting at zero. The seed
+construction has this property once the \emph{whole} seed is read.
+For each new partner we may name a fresh symbol by the least unused
+label. The row and column partners use disjoint coordinates, each
+with at most one fresh symbol, and the last corner introduces none.
+These renamings fix all words already present and preserve the
+initial segments.
+\item When $e=0$, reject repeats of a triple by Lemma~\ref{triple}
+and any further word at $A=0$. Neither rule is imposed when $e>0$.
+\item For a seen symbol $x$ let $b_x$ be the largest current number of
+neighbours in any one other coordinate. Then $\delta(x)\ge\max(b_x,d_0)$
+with $d_0=d$ for the ordinary slice and $d_0=2$ otherwise. In each
+coordinate the sum of these lower bounds over seen symbols is at most
+$Q_e$ in a completion.
+\end{itemize}
+
+These rules can also reject a partner before forming the opposite
+partner. For a genuine completion its block supplies both partners,
+up to the permitted renamings. The other corner is then forced.
+Induction follows this completion. Every step settles new pairs,
+even if all four words are present. At termination each touched
+pair is exhausted, so on this path $S$ is closed in $R$. It need
+not be all of $R$. Since all exceptional blocks were present from
+the start, $R\setminus S$ is closed and ordinary.
+
+\paperpage{Eliminating the closed sets}\label{eliminate}
+\begin{computation}\label{comp2}
+No globally minimum support of size at most $59$ has $q\ge19$.
+\end{computation}
+
+\noindent
+In each terminal record, $r=(|S|-e)/2$ counts the pairs of each
+type, since $e$ have degree three and the rest degree two. The program
+rechecks degrees and blocks from the words.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{crrrrrrrrrrr}
+\toprule
+$e$ & Visits & $r=4$ & 8 & 9 &12&14&15&16&17&18\\
+\midrule
+0 &10,233,063&1&18&0&386&272&0&4,750&0&596\\
+2 &7,643,770&0&0&4&0&0&16&0&66&0\\
+3 &57,984&0&0&24&0&0&0&0&18&0\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{crrrrrr}
+\toprule
+$e$ & $r=19$ &20&21&22& All $r$ & $r\ge19$\\
+\midrule
+0&0&11,968&0&672&18,663&12,640\\
+2&768&0&1,456&0&2,310&2,224\\
+3&288&0&0&0&330&288\\
+\midrule
+Total&1,056&11,968&1,456&672&21,303&15,152\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 4.}{The two panels count the same run. Visits count recursive calls.
+A terminal record counts a labelled partial support reached by this search.}
+
+\noindent
+For $e=0$, Proposition~\ref{twelve} applies to $S$ itself on the
+path of a global minimum. This excludes the one record at $r=4$ and
+all eighteen at $r=8$. A nonempty remainder would also be closed
+and ordinary, giving $q\ge12+12>22$. For $e>0$ each of the 28 records with $r=9$
+has precisely the pairs covered by $(x,y,x+y,x+2y)$ for all
+$x,y\in\F_3$, including the zero word. These are nine words, as
+checked directly on the recorded labels. Lemma~\ref{replacement} excludes these even when
+$q=21$, where the possible remainder has size twelve per type.
+All other exceptional records have $r\ge15$, so a nonempty remainder
+would give $q\ge27$. Hence any surviving record must have $r=q$.
+
+\subsection{Exact covers}
+For a target pair set $J_0$, choose $p\in J_0$ and branch on every
+word containing $p$ whose six pairs lie in $J_0$. Remove its pairs and
+repeat. The empty set succeeds. This is exhaustive since exactly one
+word covers $p$. For $r=q$ the target is the complement of the used
+pairs among all 216, and a cover by $X$ is necessary. All 15,152 such
+records fail. The companion includes a checked failure tree for each.
+
+There is also a short local explanation of the 96 longest failure
+trees. In each, three available $AB$ cells form three corners of a
+rectangle and have exactly the same allowed $CD$ set $I\times J$,
+where $|I|=|J|=2$. For example, record 3395 (zero-based) at $e=0$
+has cells $(2,4),(2,5),(5,4)$ with $I=\{0,1\}$ and $J=\{4,5\}$.
+Once the shared corner is filled, both other cells must change both
+symbols to avoid repeating a pair. They then repeat the same $CD$
+pair. The companion checks this pattern in all 96 records.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Table~1 gives 60. A smaller minimum would satisfy~\eqref{identity}.
+Computations~\ref{comp1} and~\ref{comp2} exhaust its possible $q$,
+a contradiction.
+\end{proof}

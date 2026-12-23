@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and indicate the version of the verification materials you used."
+type: software
+title: "The minimum support of an AME(4,6) state — verification materials"
+authors:
+  - family-names: Lee
+    given-names: Jaewoo
+version: "0.1.0"
+abstract: "Lean proof and computational checks of the minimum support of an AME(4,6) state. Accompanies research draft 4."

@@ -1,0 +1,266 @@
+\paperpage{Residual pairs and small excess}\label{small}
+A \emph{pair} specifies two coordinates and their values. Its type is one
+of $AB,AC,AD,BC,BD,CD$. We keep the type as part of the label. Each
+word uses six pairs. For every pair $p$,
+\begin{equation}\label{norm}
+              \sum_{w\supset p}|U_w|^2=1 .
+\end{equation}
+Let $X$ be the set of words with $|U_w|=1$ (the \emph{classical} words)
+and $R=\supp U\setminus X$. Each pair used by $X$ occurs just once
+in the full support. Call the remaining pairs \emph{residual}. There are
+$q=36-|X|$ per type. Each occurs at least twice in $R$, by~\eqref{norm}.
+Thus, with $e$ the excess,
+\begin{equation}\label{identity}
+ e=|R|-2q\ge0,\qquad s=36+q+e,\qquad q+e\le23 .
+\end{equation}
+This refines the count $s\ge72-|X|$ of~\cite[Sec.~VI]{pandya} by retaining
+the slack. In each cut deleting the classical rows and columns leaves a
+$q\times q$ unitary supported on $R$.
+
+The \emph{deficit} $\delta(x)$ of a symbol in a specified coordinate
+is six minus its number of occurrences in $X$. With respect to each
+of the three other coordinates, $x$ has exactly $\delta(x)$ residual
+neighbours. Deficits sum to $q$ in each coordinate. A symbol is
+\emph{saturated} if its deficit is zero and \emph{active} otherwise.
+Deficit one would allow just one residual word through that symbol,
+although each of its residual pairs needs two. Hence every positive
+deficit is at least two.
+
+\subsection{Connected unitary blocks}
+Two distinct rows cannot meet in exactly one column, since their
+inner product would have a single nonzero summand. The transpose gives
+the column version. In the residual matrix every nonzero cell therefore
+lies in a full rectangle of four nonzero cells. Indeed, choose another
+cell in its row and use orthogonality of the two columns.
+
+Take the bipartite graph on rows and columns with the nonzero cells
+as edges. Every component is square by orthonormality on both sides.
+A connected unitary of order at least two has minimum degree two, since
+a degree-one vertex would force an isolated edge.
+
+\begin{lemma}\label{excess}
+For a residual component of order $m$ with $N$ entries and
+$h=N-2m\le4$, the only possible $(m,h)$ are
+$(2,0),(3,2),(3,3),(4,4)$.
+\end{lemma}
+\begin{proof}
+Order two forces all four entries. For $m\ge3$, if all columns have
+degree at least three, $h\ge m$. Otherwise a degree-two column has two
+neighbouring rows with identical support, by column orthogonality.
+Their common degree $d$ is at least three, since two orthonormal rows
+on just two columns would exhaust those columns.
+
+Rotate these rows to make the chosen column $(1,0)$ on them. Every other
+common column now has just its second entry nonzero on these rows.
+Delete the chosen column and the first row. The remaining unitary is
+connected, since the surviving row joins all other former neighbours.
+Its order is $m-1$ and it has lost $d+1$ entries, so its excess is
+$h-(d-1)$. This argument concerns one matrix only.
+
+Thus order at least three requires $h\ge2$. For $h\le3$ a reduction
+would leave excess at most one, forcing order two after reduction.
+Without reduction $m\le h$. For $h=4$ the same reasoning gives $m\le4$,
+and order three holds at most nine entries.
+\end{proof}
+
+\paperpage{Local obstructions to minimality}\label{obstructions}
+\subsection{Replacement and rotation}
+Call $S\subseteq R$ \emph{closed} if every supported word sharing any pair
+with a word of $S$ belongs to $S$. Each flattening restricts to a unitary
+on its used rows and columns. By summing~\eqref{norm}, the number of
+pairs used by $S$ is the same for each type, namely
+$r(S)=\sum_{w\in S}|U_w|^2$. Call $S$ \emph{ordinary} if each of its
+used pairs occurs twice. Then $|S|=2r(S)$ and each cut splits into
+full $2\times2$ blocks, by Lemma~\ref{excess}. In particular $r(S)$ is even.
+
+\begin{lemma}\label{replacement}
+In the globally minimum support of Section~\ref{reduction},
+a nonempty closed $S$ admits no set of words covering each of its pairs
+exactly once and using no other pairs. In that same minimum, two distinct symbols in one
+coordinate cannot have identical sets of complementary triples in
+the full support.
+\end{lemma}
+\begin{proof}
+Such a cover would use $r(S)$ words. Delete $S$ and place a $1$ at each
+new word. Even words previously outside the support are allowed.
+In every cut this inserts a permutation matrix on the same rows and
+columns. The size drops because $|S|\ge2r(S)$.
+
+For the second assertion, the common set is nonempty by~\eqref{norm}.
+Mix the two levels by a single local unitary annihilating one entry at
+one triple. At every other triple the two slots were both occupied or
+both empty. No gain in support is possible. This test includes $X$.
+\end{proof}
+
+\subsection{Three binary coordinates}
+\begin{lemma}\label{cube}
+Choose two symbols in each of three coordinates. Suppose all four
+selected pairs of each of their three pair types are residual, and every
+residual word using any such pair lies within all three selections.
+Then these words use at least four symbols of the remaining coordinate.
+\end{lemma}
+\begin{proof}
+The indicated subtensor has squared norm four. Divide by two to obtain
+a unit vector with density matrix $\rho$. For any two selected coordinates,
+the four corresponding rows have been retained in full, so their reduction
+is $I_4/4$. Complementary reductions of a pure state have equal purities,
+hence all six two-party purities are $1/4$. The first three single-party
+purities are $1/2$. Write $p$ for the fourth.
+
+Let $F_i$ swap party $i$ between two copies. The positive semidefinite
+operators $I-F_i$ commute. The swap on $J$ has expectation
+$\sum_{a,b}(\rho_J)_{ab}(\rho_J)_{ba}=\tr(\rho_J^2)$ by contraction
+of the complementary indices. The resulting shadow inequality
+(cf.~\cite{shadow}) reads
+\[
+0\le\tr\!\left(\rho^{\otimes2}\prod_i(I-F_i)\right)
+=\sum_{J}(-1)^{|J|}\tr(\rho_J^2)
+=2-2(3/2+p)+6/4=\tfrac12-2p .
+\]
+If the fourth coordinate used at most three symbols, its marginal
+would have rank at most three. Cauchy--Schwarz on its eigenvalues
+would give $p\ge1/3$, whereas the displayed inequality gives $p\le1/4$.
+\end{proof}
+
+A useful feature of Lemma~\ref{cube} is that its hypotheses can be
+certified before the amplitudes have been chosen. It suffices to locate
+the required residual pairs and to exclude every candidate word which
+would connect their rows to the outside. At dimension four the purity
+inequality alone yields no contradiction.
+
+\paperpage{A bound for disconnected parts}\label{parts}
+A search that closes every block it encounters can miss an entire
+component. The following argument bounds the size of any such remainder.
+
+\begin{lemma}\label{triple}
+In the globally minimum support fixed in Section~\ref{reduction},
+no two distinct words of a closed ordinary part agree in three coordinates.
+\end{lemma}
+\begin{proof}
+Suppose two words differ only in $D$, at $d_0,d_1$. Make a vertex for
+every triple $(a,b,c)$ occurring with both values in the part. The row
+$ab$ in the first cut uses columns $cd_0,cd_1$. Its partner row in the
+same block yields another vertex. Do the same in the second cut, and
+use the \emph{partner column} in $AD\mid BC$. Join the corresponding
+vertices. Closedness keeps all partners inside the part.
+
+At each vertex the two entries in order $d_0,d_1$ form a unit vector
+in $\C^2$. Adjacent vectors are orthogonal. A line in $\C^2$ has a
+unique orthogonal line, so two orthogonal lines alternate along paths
+in each connected component. An odd cycle would make a nonzero vector
+orthogonal to itself. Replace the two classes of one component by
+$(1,0)$ and $(0,1)$ respectively. Every affected block in every cut
+changes both partners together and becomes a permutation matrix. This
+shortens the support. Permuting coordinates proves the general case.
+\end{proof}
+
+\begin{prop}\label{twelve}
+In the globally minimum support fixed in Section~\ref{reduction},
+each nonempty closed ordinary part $S$ uses at least twelve pairs
+of each type, even if exceptional blocks occur outside $S$.
+\end{prop}
+\begin{proof}
+Write $r=r(S)$ and suppose $r\le10$, as $r$ is even.
+Count occurrences only inside $S$. Each used symbol $x$ occurs
+$2b(x)$ times and has $b(x)$ neighbours in each other coordinate.
+We have $b(x)\ge2$, since otherwise its two words coincide, and the
+sum of $b$ in any coordinate is $r$. If all values were at least
+three, each coordinate would have exactly three symbols, by the sum
+and the neighbour requirement. All $b$ would then be three, giving
+the odd value $r=9$.
+
+Choose $a$ in $A$ with $b(a)=2$, permuting coordinates as necessary.
+The four words through $a$ project injectively onto each of $BC,BD,CD$
+by Lemma~\ref{triple}. Each projection is a binary square, so we can
+label the symbols to obtain
+\[
+ O=\{(a,i,j,k): i,j,k\in\{0,1\},\ i\oplus j\oplus k=0\}.
+\]
+For each word in $O$, take the partner row in each of the three cuts,
+keeping the column fixed. This produces the following three sets,
+each indexed by the four even triples:
+\begin{align*}
+ P_B&:\ (u_i,b'_i,j,k),&
+ P_C&:\ (v_j,i,c'_j,k),&
+ P_D&:\ (w_k,i,j,d'_k).
+\end{align*}
+The partners depend only on the row. By Lemma~\ref{triple}, their
+first symbols differ from $a$, and $b'_i\ne i$, $c'_j\ne j$, $d'_k\ne k$.
+
+For example, the two occurrences of the row $(a,i)$ in $AB\mid CD$
+share the same partner row $(u_i,b'_i)$. If $u_i=a$, the original
+word and its partner would agree on $A,C,D$. If $b'_i=i$, they would
+agree on $B,C,D$. Both possibilities are excluded inside $S$.
+
+\clearpage
+\noindent\textbf{First, every primed symbol lies outside its binary set.}
+By symmetry it suffices to rule out $b'_0=1$. Simultaneously flipping
+two binary coordinates preserves the parity rule. With $u=u_0$ we have
+$(u,1,0,0)$ and $(u,1,1,1)$. In $AC\mid BD$ the row $(a,0)$ uses
+columns $00,11$, and the row $(a,1)$ uses $01,10$. Completing these
+two blocks forces $(u,0,1,0)$ and $(u,0,0,1)$.
+The four odd triples at $u$ and the four even triples at $a$ exhaust
+each binary pair twice. They are closed, in contradiction with
+Lemma~\ref{cube}. Thus $O,P_B,P_C,P_D$ are disjoint, as distinguished by
+which of the last three coordinates lies outside its binary set.
+
+\smallskip\noindent\textbf{Next, two coordinates have a binary symbol of degree three.}
+Each binary $B$ symbol occurs twice in each of $O,P_C,P_D$, so its
+$b$ is at least three. The same holds for $C,D$. If in two coordinates
+both binary symbols had $b\ge4$, at most two units of the sum $r$
+would remain in each. Each could therefore use at most three symbols,
+yet a symbol in one would need four neighbours in the other. Choose
+$B,C$ to have a binary symbol of $b=3$ each.
+
+For that $B$ symbol the six displayed occurrences are all of them. Its
+$C$ neighbours are $0,1,c'_0,c'_1$, and its $D$ neighbours are
+$0,1,d'_0,d'_1$. Consequently $c'_0=c'_1=c_*$ and $d'_0=d'_1=d_*$.
+The partner rows of two distinct rows $(a,0),(a,1)$ in the $AC$ cut
+must be distinct, since the two original rows are in different
+blocks. Hence $v_0\ne v_1$, and likewise $w_0\ne w_1$.
+The three $A$ neighbours include $a$, so
+$\{v_0,v_1\}=\{w_0,w_1\}$. Applying the argument to the chosen $C$
+symbol gives
+\[
+ b'_0=b'_1=b_*,\qquad
+ \{u_0,u_1\}=\{v_0,v_1\}=\{w_0,w_1\}=F,\qquad |F|=2,\quad a\notin F .
+\]
+
+\noindent\textbf{Finally, replace sixteen words by eight.}
+Put $I=\{0,1\}$. For $AB$, the sets $O,P_B$ cover
+$\{a\}\times I$ and $F\times\{b_*\}$ twice, respectively.
+Each of $P_C,P_D$ covers $F\times I$ once. For $BC$, both $O$ and
+$P_D$ cover $I^2$ once, while $P_B,P_C$ cover $\{b_*\}\times I$ and
+$I\times\{c_*\}$ twice. Permuting $B,C,D$ gives the other four
+projections. Thus every used pair is exhausted and the sixteen words
+are closed. Each projection is a $3\times3$ square missing one pair.
+
+Label $a,b_*,c_*,d_*$ by zero in their respective copies of $\F_3$
+and the other two symbols by $1,2$. Now every missing pair is $(0,0)$.
+The eight words
+\[
+       (x,y,x+y,x+2y),\qquad (x,y)\in\F_3^2\setminus\{(0,0)\},
+\]
+cover every required pair once, since any two of the four linear forms
+are independent. Lemma~\ref{replacement} gives the contradiction.
+\end{proof}
+
+\subsection{Where the proof splits}
+The bound $q+e\le23$ offers two ways to search. When $q\le18$ the
+classical words occupy at least half of a flattening, so fixing them
+constrains every residual pair. For $q\ge19$ the excess is at most
+four. This forces almost every block to be a rectangle. We can then
+start from a small part of $R$ without guessing any of $X$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Range & First object generated & Final obstruction\\
+\midrule
+$0\le q\le14$ & Classical grid & Purity, intersections or triples\\
+$15\le q\le18$ & Classical grid & No leaf or a local rotation\\
+$19\le q\le23$ & Residual blocks & Replacement or no classical cover\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two ranges are treated in Sections~\ref{grids}--\ref{gridresults}.
+The last is treated in Sections~\ref{start}--\ref{eliminate}.

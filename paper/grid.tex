@@ -1,0 +1,176 @@
+\paperpage{Enumerating the classical words}\label{grids}
+We first treat $0\le q\le18$. The search enumerates possible $X$ up
+to the normalizations below. It then rebuilds a superset of $R$ for
+each surviving $X$. All counts refer to records after these normalizations.
+The search need not produce one record per equivalence class.
+
+\subsection{Two types of hole grids}
+Mark the residual $AB$ pairs as the $q$ holes $H$ of a $6\times6$ grid.
+Every cell outside $H$ carries one classical word, to which we must
+assign a $C$ and a $D$ symbol.
+\begin{description}[leftmargin=3.8em,labelwidth=3.45em]
+\item[Type 1] If two or more coordinates have saturated symbols, use two
+of them as $A,B$ and label one saturated symbol in each by $0$.
+The first row and column have no holes. In the remaining $5\times5$
+grid, row and column sums may be zero but cannot be one.
+\item[Type 0] Otherwise choose $A,B,C$ with all six symbols active in each.
+The hole grid has all row and column sums at least two, so $q\ge12$.
+No restriction on saturation is imposed on $D$.
+\end{description}
+
+Encode a row by the integer $\sum_{j:\,(i,j)\in H}2^j$. Generate all
+nondecreasing row sequences with the required totals and admissible
+degrees. For type 0 no row can exceed $q-10$, since the other five
+require ten holes. Retain a sequence if it is the least sorted sequence
+under column permutations. In type 1 the distinguished row and column
+stay fixed. Every admissible grid can be put in this form.
+
+Choose a row with the fewest holes as row zero and move its classical
+cells to the left. Their number is six for type 1 and either four or
+three for type 0, since the minimum row sum in type 0 lies between two
+and $q/6\le3$. The classical cells of this row have distinct $C$
+symbols and distinct $D$ symbols. Label both by the column number.
+
+\subsection{Completing a single symbol}
+For a fixed symbol of $C$ or $D$, its classical cells form a matching
+$M$ outside $H$, by uniqueness of the classical pairs. Enumerate
+matchings subject to the first row by either skipping each further row
+or choosing one unused column in it. Size five is impossible by deficit
+one. For type 0 the $C$ matchings also exclude size six. Allow size zero.
+For each coordinate separately order the symbols absent from the first
+row by nondecreasing masks $\sum_{(i,j)\in M}2^{6i+j}$, allowing ties.
+
+On the rows and columns missed by $M$, let $G(M)$ be the union of all
+perfect matchings using holes. Require a perfect matching, allowing the
+empty matching if $M$ is full. To see necessity, fix the symbol and sum
+$|U_w|^2$ over the other unassigned coordinate. The residual table on
+the missed rows and columns has every margin one by~\eqref{norm}.
+Each positive cell belongs to a perfect matching. Indeed, delete its
+row and column. Any $k$ remaining rows originally carried mass $k$,
+of which the deleted column took strictly less than one. At least $k$
+neighbour columns remain, so Hall's theorem applies. Consequently
+every true residual occurrence lies in $G(M)$.
+
+For instance, if a symbol occurs classically four times, the remaining
+two rows and two columns must support its residual mass. A triangular
+set of three holes there has only one perfect matching. Its extra hole
+cannot carry this symbol, even though it is a hole in the original
+grid.
+
+\paperpage{Completing the grid and testing supports}\label{supports}
+\subsection{Matching constraints}
+Within each of the two families the six matchings partition the
+classical cells. A $C$ matching and a $D$ matching intersect at most once,
+since a classical $CD$ pair cannot repeat. If disjoint, their $CD$ pair
+is residual and
+\begin{equation}\label{intersect}
+             |G(M_C)\cap G(M_D)|\ge2 .
+\end{equation}
+Indeed this pair requires at least two distinct $AB$ positions.
+
+At each node choose either an unassigned symbol and branch over its
+remaining matchings, or an uncovered cell in one family and branch
+over all symbol--matching choices that cover it. In either case, each
+completion selects a branch. Delete incompatible options after each
+choice. For type 0, at most four further cells can be covered per
+unassigned $C$ symbol. Reject assignments leaving uncovered cells.
+
+For a completed assignment, build a list for each residual $CD$ pair
+from the intersection in~\eqref{intersect}. Reject if any residual
+pair of any type has fewer than two candidate words. For each of
+the three cuts in turn, freeze the row masks for one pass. Keep a cell
+$(i,j)$ precisely when a second row contains column $j$ and shares at
+least one further column with row $i$. This is exactly the condition
+that the cell belongs to an available rectangle. Rebuild the masks
+for the next cut and repeat until no cell changes. Every true residual
+cell lies in a true rectangle in each cut, so induction preserves it.
+All represented rows are residual. Reject if a cut has fewer than $q$
+such rows or any represented row has fewer than two cells. Pass only
+$X$ to the next stage.
+
+\subsection{Binary decisions for residual words}
+Rebuild $T$ from all $6^4$ words by removing every word using a pair
+of $X$. We seek $\mathcal L\subseteq R\subseteq \mathcal P\subseteq T$, starting at
+$\mathcal L=\varnothing$, $\mathcal P=T$. Here $\mathcal L$ consists of required words and $\mathcal P$
+of words still allowed. The following rules hold throughout.
+\begin{enumerate}
+\item A residual pair needs at least two words in $\mathcal P$. If only two
+are available, put both in $\mathcal L$.
+\item For each word and cut consider all rectangles containing it
+with four corners in $\mathcal P$. If there are none, remove the word. If the
+word is required and exactly one rectangle is available, require the
+other corners.
+\item In any of the six orientations, a completed pair of rows must
+avoid intersection of size one. For $q\ge15$ we also propagate this
+rule. If just one common column is possible, requiring one of its two
+entries forbids the other. If just two are possible and one is
+already common in $\mathcal L$, both entries at the other are required.
+\end{enumerate}
+Reject every contradiction, including $\mathcal L\not\subseteq \mathcal P$.
+Apply the rules to stability. If some $w\in \mathcal P\setminus \mathcal L$ remains,
+branch by requiring or excluding it. Each step reduces the number of
+undecided words. At a complete assignment all six intersection tests
+must hold. The next section gives the additional tests for each range.
+
+\paperpage{Results of the grid search}\label{gridresults}
+\subsection{The two final tests}
+For $q\le14$, first look for the obstruction of Lemma~\ref{cube} on $T$.
+Choose three coordinates and two symbols in each. Check that all four
+selected pairs occur for each of their three types, no word of $T$
+meets exactly two of the three selections, and the remaining coordinate
+uses at most three symbols in all of $T$, a sufficient test for the selected words. Pairs occurring in $T$ are residual
+and must occur in the true support, while forbidden connections cannot
+appear in a subset. Thus the obstruction is valid.
+
+Next, if $|T|=2q$, then $R=T$. When two words agree on three
+coordinates, Lemma~\ref{triple} excludes this ordinary support. Apply
+the binary search to all remaining records, checking the row
+intersections at the leaves. In this range we do not need an upper
+bound on $|R|$ during branching.
+
+For $15\le q\le18$, let $f_p$ count required words through a pair $p$.
+For \emph{each type separately}, the residual pairs partition $R$ and
+\begin{equation}\label{bound}
+   \sum_{p\text{ residual of this type}}\max(2,f_p)
+        \ \le\ |R|\ \le\ q+23 .
+\end{equation}
+If the left side exceeds the upper bound, reject. At equality no more
+words may use a pair of that type with $f_p\ge2$. Apply this in the
+propagation loop. This equality constrains only the chosen type.
+At each surviving leaf compare all six complementary
+triple sets in each coordinate of $X\cup R$ and apply
+Lemma~\ref{replacement} if two coincide.
+
+\begin{computation}\label{comp1}
+No globally minimum support of size at most $59$ has $q\le18$.
+\end{computation}
+\begin{center}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{crrrrr}
+\toprule
+$q$ & Type 1 & Type 0 & $X$ records & Before rotation & Survivors\\
+\midrule
+$0$--$14$ & 599 & 152 & 2,852 & separate test & 0\\
+15 &234&549&23,088&6&0\\
+16 &217&1,784&11,064&17,360&0\\
+17 &155&3,908&51,723&0&0\\
+18 &101&6,973&715,380&0&0\\
+\midrule
+Total &1,306&13,366&804,107&17,366$^{*}$&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 2.}{Grid representatives and classical records passed to the support tests.
+$^{*}$The rotation column counts binary leaves for $q=15$--$18$ only.}
+
+Among the 2,852 smaller records, 2,560 give the binary obstruction,
+260 force $R=T$ with a repeated triple, and 24 have no surviving branch.
+For the last eight, every surviving assignment has exactly $2q$ words
+and a repeated triple. For $q=15$--$18$ all 17,366 leaves admit a
+strict decrease. This proves the computation subject to the finite
+enumerations described in Sections~\ref{grids}--\ref{gridresults}.
+The $q=0$ grid was included and has no completed classical assignment.
+Across both types the grid stage visits 10,197,673,055 recursive calls
+and reaches 51,361,266 complete matching assignments before filtering.
+One $X$ can have many residual supports. This explains why the number
+of leaves at $q=16$ exceeds the number of $X$ records.

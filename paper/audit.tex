@@ -1,0 +1,117 @@
+\paperpage{Reproducing the finite proof}\label{verification}
+\subsection{What the certificates establish}
+Index pair types from zero in the order $AB,AC,AD,BC,BD,CD$.
+Encode a pair of type $t$ and values $x,y$ by $36t+6x+y$ and a
+word by $216a+36b+6c+d$. Each line of \cc{obstructions.txt}
+specifies $e$, a zero-based terminal record number in the corresponding
+file, and a preorder list of pivot pairs. Start with the complement of
+the used pairs. Read a pivot and require it to be available. For every
+compatible word at the pivot in lexicographic order, check the subtree
+on the remaining pairs. A node with no child proves failure. Reaching
+the empty set would make a valid pivot impossible. Require exact
+consumption of every line and of the file.
+
+The checker \cc{check\_cert.py} represents pairs as tuples of positions
+and values and regenerates the children. It checks 8,272 trees of one
+node, 6,784 of two and 96 of thirteen, for 23,088 nodes in total.
+In every thirteen-node tree the counts by depth are $1,1,1,1,1,4,4$.
+The pivot rule need not give the shortest obstruction.
+These trees prove the absence of covers for the listed records.
+The one-node trees have an impossible pair at the root. In every
+two-node tree a forced word leaves a pair with no possible word.
+Together with the three-corner argument this gives a second way
+to check the final obstruction on every large record.
+Completeness of the record lists depends on the generation arguments
+and their implementations.
+
+\subsection{From the extracted companion directory}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Scope\\
+\midrule
+\cc{python3 proof/witness.py} & Table~1 and all its signed blocks\\
+\cc{python3 proof/short.py} & Replacements and short obstructions\\
+\cc{python3 proof/check.py tables} & Hashes, counts, seeds and equivalence\\
+\cc{python3 proof/check.py audit} & Recheck the stored enumeration\\
+\cc{python3 proof/check.py full --jobs 4} & Rebuild the primary enumeration\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use Python 3.9 or later with assertions enabled. The last two commands
+also need a C++17 compiler supporting the GCC or Clang bit operations.
+The primary sources are in \cc{proof/main/code}. The audit regenerates
+the shapes and seeds, checks matching data, the small cases, closed
+records, exact covers and positive controls. It reads the stored
+outputs for the main grid construction, the large binary searches and
+the rectangle completions. The full command regenerates those stages
+in a temporary directory and compares all 65 expected file digests.
+Both commands check the 16 input digests.
+
+\subsection{Controls and limitations}
+The coefficient test checks all three Gram matrices exactly and rejects
+60 specific single-entry alterations. Each unit sign is reversed in turn
+and each $\sqrt{2}$ is separately replaced by $1$ in Table~1. A sign
+change on an isolated $\sqrt{2}$ would preserve unitarity. In a separate test we prescribe the
+classical cells of Table~1, where $q=24$. We force that path through
+the matching code. The binary search with limit 59 returns nothing.
+Raising the limit to 60 recovers the target support once among 816
+records. This tests a specific path beyond the theorem's search range.
+Appendix~\ref{controls} tests the grid without prescribing its matchings
+and the block search from a single slice. None of these controls
+proves that the search is exhaustive.
+
+\paperpage{Cross-checks and provenance}\label{sources}
+\subsection{Alternative calculations}
+Separate implementations reproduced the classical lists and the
+2,849 seeds with their 21,303 terminal records. An alternative binary
+search compared all 801,255 inputs for $15\le q\le18$.
+Relaxing the grid filters added 95,761 records, all excluded separately.
+Dropping the deficit-sum test in the ordinary completion added 257,656
+records, all violating the omitted bound. These exercises test possible
+losses caused by pruning. They are supplementary to the two computations.
+
+Some checks used different labellings. For example, the reduced
+completion recorded 19,873 leaves, of which 13,800 were large.
+The comparison was made by relabelling in both directions. Adding
+these counts to Table~4 would count cases twice. These comparisons include earlier auxiliary runs.
+The commands in Section~\ref{verification} reproduce the primary
+computation. The separate Lean check is described below.
+
+\subsection{Identifying the witness}
+To transform Table~1 to Table~I of~\cite{pandya}, send each original
+basis vector $\ket{x}$ of party $j$ to
+$\mathrm{i}^{K_j(x)}\ket{P_j(x)}$, using the following strings of
+values in order $0,\ldots,5$.
+\[
+\begin{aligned}
+  (P_1,P_2,P_3,P_4)&=(021534,102534,102453,201534),\\
+  (K_1,K_2,K_3,K_4)&=(320302,010120,010300,230100).
+\end{aligned}
+\]
+Read the parties in order $(2,1,4,3)$, then apply the normalized
+Hadamard matrix on levels $1,2$ in each party, fixing the other levels.
+In \cc{compare.py} the phase exponents sum to even integers on the
+support. Each unit sign meets two Hadamards, and each $\sqrt{2}$ term
+meets none. Doubling the coefficients therefore permits exact integer
+accumulation in the two sectors. The resulting 60 signed entries agree
+with the published table. This identification is independent of the
+lower-bound computation.
+
+
+\subsection{Two routes to the lower bound}
+Both arguments begin with a global minimizer and the identity
+$s=36+q+e$. The computation in Sections~\ref{grids}--\ref{eliminate}
+works with grids, exceptional blocks and completions. Its final exact
+cover certificates take the terminal records as input. The Lean proof
+instead derives a list of possible parameter pairs from the AME
+conditions and uses a common checker for the remaining cases.
+The two sets of certificates have different meanings. In particular, the
+formal theorem does not certify the intermediate counts of the grid
+and block programs.
+
+The upper bound has a separate check.
+The program \cc{tools/witness.py} decodes the Lean coefficients, compares
+them to Table~1 and tests both Gram equations at all three cuts using
+exact arithmetic. Deleting any one of the 60 entries fails the test.

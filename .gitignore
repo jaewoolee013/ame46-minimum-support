@@ -1,0 +1,15 @@
+/deps/
+/work/
+/inputs/
+/proof/
+/audit/
+/supplement/
+*.olean
+*.ilean
+*.aux
+*.out
+/paper/*.log
+/paper/main.pdf
+*.zip
+__pycache__/
+.DS_Store

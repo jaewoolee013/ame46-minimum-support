@@ -1,0 +1,64 @@
+\appendix
+\paperpage{Recovering the known support}\label{controls}
+A search that silently loses every branch may appear to exclude all
+smaller supports. To test for this failure, we use the example of
+Table~1, which has $q=24$, $e=0$, twelve classical words $X$ and 48
+residual words $R$. The two tests supply different parts of the example.
+Neither changes the computation used in the lower bound.
+
+\subsection{Starting with the holes}
+The six row masks of the $AB$ hole grid are $(7,63,63,13,37,21)$.
+Supply this one grid to the unmodified \cc{grid.cpp} with type 0 and
+$q=24$. The program chooses both families of matchings. It receives
+no target assignment. Independently normalize the twelve classical
+words by the first-row convention of Section~\ref{grids} and compare
+this list with each output. Exactly one row equals the target.
+The grid itself is an input, so this test exercises the matching search
+and its filters, leaving the generation of grid representatives untested.
+
+\subsection{Starting with six residual words}
+In a temporary copy of \cc{res.cpp}, change only $Q_0$ from 22 to 24.
+The word limit becomes 48. Give the program the residual words of
+Table~1 with $A=0$, encoded as $6,13,36,50,73,80$. Of the 5,342
+terminal records, 1,012 have 48 words. One record contains exactly $R$
+with the original labels. The same record is the only match under
+the $5!\,(3!)^3=25{,}920$ relabellings that fix $0$ in $A$ and fix
+$0,1,2$ individually in each other coordinate.
+
+The complement of its used pairs has size 72. Branching over all
+compatible words at each uncovered pivot gives exactly two classical
+covers. One is $X$. The original routine must
+return one of the two covers. Its choice is logged separately.
+This control exercises the completion search and the outside cover
+test from a specified seed. It does not test seed generation.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Visits & Output records & Target row\\
+\midrule
+One grid   & 537,926,351 & 8,215,688 & 4,227,411\\
+One slice  & 11,876,629  & 5,342     & 325\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 5.}{Rows are numbered from one in each unmodified output
+stream. Visits count recursive calls. Row positions depend on the
+search order. The tests are outside the range of Tables~2 and~4.}
+
+\subsection{Reproduction and additional checks}
+Run \cc{python3 -B supplement/controls.py both} separately from
+the primary replay. Both searches must terminate successfully.
+The grid output is compared as a stream. The block test enumerates
+both covers directly and also calls the original cover routine.
+A separate diagnostic, \cc{supplement/prefix.py}, checks the initial
+segments at each recursive entry in a temporary copy of the main
+block search and compares its outputs with the stored records.
+
+For $e=0$, the supplementary tests in \cc{leaves.py} find a binary
+obstruction in three of the nineteen records with $r<12$ and a
+shortening cover in the other sixteen. For positive $e$, the extra
+outside-cover tests at $r=15,17$ are redundant in view of the
+remainder bound in Section~\ref{eliminate}. The $r=9$ replacement
+is essential at $q=21$.
