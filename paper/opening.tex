@@ -1,13 +1,13 @@
 \thispagestyle{first}
 \noindent{\small\sffamily\bfseries\color{sea}QUANTUM INFORMATION\quad / \quad COMPUTER-ASSISTED PROOF}
-\par\vspace{9pt}
+\par\vspace{6pt}
 \noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}The minimum support of an AME$(4,6)$ state\par}
 \ifx\manuscriptauthor\empty\else
-\par\smallskip\noindent{\large\manuscriptauthor}\hfill{\small\sffamily\color{muted}23 December 2026}\par
+\par\smallskip\noindent{\large\manuscriptauthor}\hfill{\small\sffamily\color{muted}27 December 2026}\par
 \fi
 \smallskip
 \noindent{\color{sea}\rule{\linewidth}{.9pt}}
-\par\medskip
+\par\smallskip
 \noindent\textbf{Abstract.}
 The least number of nonzero coefficients of an absolutely maximally
 entangled state of four six-level systems is 60. The known real examples
@@ -43,12 +43,20 @@ tensor rank nor product bases more general than those above.
 Rather et al.~\cite{gold} established existence. Pandya~\cite{pandya},
 Bruzda~\cite{bruzda} and Rather~\cite{repo} give real 60-term examples.
 Hontarenko and \.Zyczkowski~\cite{hz} compare two states on the same
-60-term support. Pandya~\cite[Sec.~VI]{pandya} leaves the interval
-$[38,60]$ open. Our contribution is the lower bound. The term
-\emph{minimal support} can also mean attainment of the counting bound
-$6^2=36$~\cite{multi}. At 36 entries all six pair projections would be
-bijective, giving two orthogonal Latin squares of order six. Our grid
-search includes this case without invoking Tarry's theorem~\cite{tarry,betten}.
+support. Pandya~\cite[Sec.~VI]{pandya} gave the interval $[38,60]$.
+Dexter~\cite{dexter} raised the lower bound to 44.
+
+The term \emph{minimal support} can also refer to the counting bound
+$6^2=36$~\cite{multi}. Equality would give six bijective pair projections
+and hence two orthogonal Latin squares of order six. Our grid search
+covers this case without invoking Tarry's theorem~\cite{tarry,betten}.
+
+\noindent\textbf{Concurrent work.}
+Goodell~\cite{goodell} proposed a computer-assisted proof of the same
+minimum. His GitHub release preceded ours by about an hour on
+23 December 2026. We developed our proof independently. Our private
+draft of 17 December already contained the computational argument~\cite{history}.
+See Section~\ref{formal} for a comparison.
 
 \subsection*{Methodology and contributions}
 \begingroup\small\noindent

@@ -5,5 +5,6 @@ title: "The minimum support of an AME(4,6) state — verification materials"
 authors:
   - family-names: Lee
     given-names: Jaewoo
-version: "0.1.0"
-abstract: "Lean proof and computational checks of the minimum support of an AME(4,6) state. Accompanies research draft 4."
+version: "0.2.0"
+repository-code: "https://github.com/jaewoolee013/ame46-minimum-support"
+abstract: "Lean proof and computational checks of the minimum support of an AME(4,6) state. Accompanies research draft 5."

@@ -2,9 +2,9 @@
 \markboth{References}{}
 \begingroup
 \renewcommand{\refname}{References}
-\normalsize
-\begin{thebibliography}{9}
-\setlength{\itemsep}{6pt}\setlength{\parskip}{0pt}
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
 \bibitem{gold} S.~A. Rather, A.~Burchardt, W.~Bruzda, G.~Rajchel-Mieldzio\'c, A.~Lakshminarayan and K.~\.Zyczkowski. Thirty-six entangled officers of Euler: Quantum solution to a classically impossible problem. \emph{Phys.\ Rev.\ Lett.} \textbf{128}, 080507 (2022). \arx{2104.05122}.
 \bibitem{pandya} P.~Pandya. Euler's thirty-six officers need not all be entangled: real AME$(4,6)$, families and classification. \arx{2610.16673v2} (16 November 2026), Table~I and Sec.~VI.
 \bibitem{bruzda} W.~Bruzda. Geomagic square representation of a real AME$(4,6)$ state. \arx{2610.16882v1} (2026).
@@ -18,13 +18,24 @@ and part 2 (1901), 170--203.
 \bibitem{betten} D.~Betten. The geometric reason for the non-existence of a MOL(6).
 \emph{Beitr.\ Algebra Geom.} \textbf{63}, 661--681 (2022).
 \href{https://doi.org/10.1007/s13366-021-00618-8}{doi:10.1007/s13366-021-00618-8}.
+\bibitem{goodell} T.~Goodell.
+\emph{Minimum support of absolutely maximally entangled states of four six-level systems}.
+\href{https://github.com/DonKonkey/ame46-minimum-support/releases/tag/v1.0.0}{Preprint v1},
+\href{https://github.com/DonKonkey/ame46-minimum-support/releases/tag/v1.1.0}{revision v1.1} and
+\href{https://github.com/DonKonkey/ame46-minimum-support/releases/tag/v1.1.0-prop11-supplement}{supplement to Proposition~11}.
+GitHub releases, 23--25 December 2026.
+\bibitem{history} J.~Lee.
+\href{https://github.com/jaewoolee013/ame46-minimum-support/releases/tag/v0.1.0}{The minimum support of an AME$(4,6)$ state}, draft~4 and Lean materials, 23 December 2026.
+\href{https://github.com/jaewoolee013/ame46-minimum-support/blob/d905a5f3693c7bbcb8afe5ea928bbe62dec7b139/RESEARCH-RECORD.md}{Research record and verification guide}, 25 December 2026.
+\bibitem{dexter} C.~Dexter with GPT~6.2 Astra.
+\href{https://github.com/cole-dexter/research/blob/8c58bac7793bc73b9bd7c036cfb879af30fec187/notes/ame-six-support.md}{A lower bound on the support of four maximally entangled six-level systems}. Technical note, 1 December 2026.
 \end{thebibliography}
 \endgroup
 
 \subsection*{Companion files}
 The distribution contains the manuscript sources in \cc{paper/} and the
 Lean entry points in \cc{lean/}. Its data archive
-\cc{AME46-data-v0.1.0.zip} contains the finite proof programs, supplementary controls, the
+\href{https://github.com/jaewoolee013/ame46-minimum-support/releases/tag/v0.1.0}{\cc{AME46-data-v0.1.0.zip}} from release v0.1.0 contains the finite proof programs, supplementary controls, the
 earlier Lean modules and 99 certificate files. The source and data
 digests are in \cc{reference/}. From the distribution root with that
 archive present, run
